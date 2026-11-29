@@ -5,20 +5,29 @@ export default function PlayerHand({
   owner,
   tiles,
   board,
+  score,
+  isActiveTurn,
   isUserTurn,
+  canPass,
+  onPass,
   selectedTileId,
   onSelectTile,
 }) {
   const isCpu = owner === 'cpu';
 
   return (
-    <div className={`hand-section hand-section--${owner}`}>
-      <div className="hand-label">
-        <span>{isCpu ? 'Computer' : 'You'}</span>
-        <span className="hand-count">{tiles.length} tiles</span>
+    <div
+      className={`wooden-dock wooden-dock--${owner} ${
+        isActiveTurn ? 'wooden-dock--active' : ''
+      }`}
+    >
+      <div className="dock-badge">
+        <span className={`dock-dot dock-dot--${owner}`} />
+        <span className="dock-name">{isCpu ? 'CPU' : 'YOU'}</span>
+        <strong className="dock-score">{score}</strong>
       </div>
 
-      <div className="hand-tiles">
+      <div className="dock-tiles">
         {tiles.map((tile) => {
           if (isCpu) {
             return (
@@ -26,7 +35,7 @@ export default function PlayerHand({
                 key={tile.id}
                 theme="dark"
                 faceDown
-                size="sm"
+                size="cpu"
               />
             );
           }
@@ -40,7 +49,7 @@ export default function PlayerHand({
               left={tile.left}
               right={tile.right}
               theme="light"
-              orientation="vertical"
+              size="lg"
               playable={isPlayable}
               disabled={isUserTurn && !isPlayable}
               selected={selectedTileId === tile.id}
@@ -49,6 +58,12 @@ export default function PlayerHand({
           );
         })}
       </div>
+
+      {!isCpu && canPass && (
+        <button type="button" className="pass-pill" onClick={onPass}>
+          PASS
+        </button>
+      )}
     </div>
   );
 }

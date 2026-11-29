@@ -1,9 +1,10 @@
 .domino-tile {
   --tile-bg: #e4e6e7;
   --tile-fg: #36383a;
-  --tile-w: 48px;
-  --tile-h: 96px;
-  --pip-size: 8px;
+  --tile-edge: #b7babe;
+  --tile-w: 68px;
+  --tile-h: 136px;
+  --pip-size: 11px;
 
   position: relative;
   display: inline-flex;
@@ -13,76 +14,85 @@
   width: var(--tile-w);
   height: var(--tile-h);
   background-color: var(--tile-bg);
-  border-radius: 7px;
+  border-radius: 9px;
   border: none;
   padding: 0;
   box-sizing: border-box;
   user-select: none;
   flex-shrink: 0;
+  box-shadow: 0 4px 0 var(--tile-edge), 0 8px 16px rgba(0, 0, 0, 0.35);
   transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
 }
 
-/* Themes matching the reference picture */
+/* Themes matching your black/white reference tiles */
 .domino-tile--light {
   --tile-bg: #e4e6e7;
   --tile-fg: #36383a;
+  --tile-edge: #b4b8bc;
 }
 
 .domino-tile--dark {
   --tile-bg: #36383a;
   --tile-fg: #e4e6e7;
+  --tile-edge: #1f2022;
 }
 
-/* Horizontal orientation for played chain tiles */
-.domino-tile--horizontal {
-  flex-direction: row;
-  width: var(--tile-h);
-  height: var(--tile-w);
+/* Sizes */
+.domino-tile--lg {
+  --tile-w: 68px;
+  --tile-h: 136px;
+  --pip-size: 11px;
+  border-radius: 9px;
 }
 
-/* Compact size for crowded boards */
-.domino-tile--sm {
-  --tile-w: 38px;
-  --tile-h: 76px;
-  --pip-size: 6.5px;
-  border-radius: 6px;
+.domino-tile--board {
+  --tile-w: 52px;
+  --tile-h: 104px;
+  --pip-size: 8.5px;
+  border-radius: 7px;
+  box-shadow: 0 3px 0 var(--tile-edge), 0 5px 10px rgba(0, 0, 0, 0.3);
 }
 
-/* Interactive states for user hand */
+.domino-tile--cpu {
+  --tile-w: 44px;
+  --tile-h: 84px;
+  --pip-size: 7px;
+  border-radius: 7px;
+  box-shadow: 0 3px 0 var(--tile-edge), 0 5px 10px rgba(0, 0, 0, 0.32);
+}
+
+/* Interactive states for user rack */
 .domino-tile--playable {
   cursor: pointer;
 }
 
 .domino-tile--playable:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 6px 14px rgba(54, 56, 58, 0.14);
+  transform: translateY(-12px);
+  box-shadow: 0 6px 0 var(--tile-edge), 0 16px 24px rgba(0, 0, 0, 0.45);
 }
 
 .domino-tile--selected {
-  transform: translateY(-10px);
-  box-shadow: 0 0 0 2.5px #36383a, 0 8px 18px rgba(54, 56, 58, 0.18);
+  transform: translateY(-18px);
+  box-shadow: 0 0 0 3px #f6e05e, 0 6px 0 var(--tile-edge),
+    0 18px 28px rgba(0, 0, 0, 0.5);
 }
 
 .domino-tile--disabled {
-  opacity: 0.55;
+  opacity: 0.68;
   cursor: not-allowed;
 }
 
 /* Inset rounded center divider */
 .domino-divider {
+  width: 74%;
+  height: 3px;
   background-color: var(--tile-fg);
   border-radius: 999px;
   flex-shrink: 0;
 }
 
-.domino-tile--vertical .domino-divider {
-  width: 74%;
+.domino-tile--board .domino-divider {
   height: 2.5px;
-}
-
-.domino-tile--horizontal .domino-divider {
-  width: 2.5px;
-  height: 74%;
 }
 
 /* 3x3 Pip Grid */
@@ -93,12 +103,12 @@
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
   place-items: center;
-  padding: 6px;
+  padding: 8px;
   box-sizing: border-box;
 }
 
-.domino-tile--sm .domino-half {
-  padding: 5px;
+.domino-tile--board .domino-half {
+  padding: 6px;
 }
 
 .domino-pip {
@@ -119,5 +129,5 @@
   height: 10px;
   border-radius: 50%;
   background-color: var(--tile-fg);
-  opacity: 0.22;
+  opacity: 0.2;
 }

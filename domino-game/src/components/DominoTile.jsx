@@ -1,6 +1,5 @@
 import './DominoTile.css';
 
-// 3x3 grid cell indices (1..9) matching the reference image's diagonal 2 and 3 layouts
 const PIP_POSITIONS = {
   0: [],
   1: [5],
@@ -30,18 +29,18 @@ export default function DominoTile({
   left,
   right,
   theme = 'light',
-  orientation = 'vertical',
   faceDown = false,
   selected = false,
   playable = false,
   disabled = false,
-  size = 'md',
+  size = 'lg',
+  rotation = 0,
+  style,
   onClick,
 }) {
   const classes = [
     'domino-tile',
     `domino-tile--${theme}`,
-    `domino-tile--${orientation}`,
     `domino-tile--${size}`,
     faceDown && 'domino-tile--facedown',
     selected && 'domino-tile--selected',
@@ -51,9 +50,13 @@ export default function DominoTile({
     .filter(Boolean)
     .join(' ');
 
+  const mergedStyle = rotation
+    ? { ...style, transform: `${style?.transform || ''} rotate(${rotation}deg)`.trim() }
+    : style;
+
   if (faceDown) {
     return (
-      <div className={classes} aria-label="Hidden opponent domino">
+      <div className={classes} style={mergedStyle} aria-label="Hidden domino">
         <span className="domino-back-mark" />
       </div>
     );
@@ -63,9 +66,10 @@ export default function DominoTile({
     <button
       type="button"
       className={classes}
+      style={mergedStyle}
       onClick={playable && !disabled ? onClick : undefined}
       disabled={!playable || disabled}
-      aria-label={`Domino ${left} and ${right}`}
+      aria-label={`Domino ${left}-${right}`}
     >
       <PipHalf value={left} />
       <span className="domino-divider" />
