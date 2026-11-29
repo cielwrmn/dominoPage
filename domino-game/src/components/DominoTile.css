@@ -1,0 +1,123 @@
+.domino-tile {
+  --tile-bg: #e4e6e7;
+  --tile-fg: #36383a;
+  --tile-w: 48px;
+  --tile-h: 96px;
+  --pip-size: 8px;
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: var(--tile-w);
+  height: var(--tile-h);
+  background-color: var(--tile-bg);
+  border-radius: 7px;
+  border: none;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+
+/* Themes matching the reference picture */
+.domino-tile--light {
+  --tile-bg: #e4e6e7;
+  --tile-fg: #36383a;
+}
+
+.domino-tile--dark {
+  --tile-bg: #36383a;
+  --tile-fg: #e4e6e7;
+}
+
+/* Horizontal orientation for played chain tiles */
+.domino-tile--horizontal {
+  flex-direction: row;
+  width: var(--tile-h);
+  height: var(--tile-w);
+}
+
+/* Compact size for crowded boards */
+.domino-tile--sm {
+  --tile-w: 38px;
+  --tile-h: 76px;
+  --pip-size: 6.5px;
+  border-radius: 6px;
+}
+
+/* Interactive states for user hand */
+.domino-tile--playable {
+  cursor: pointer;
+}
+
+.domino-tile--playable:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 14px rgba(54, 56, 58, 0.14);
+}
+
+.domino-tile--selected {
+  transform: translateY(-10px);
+  box-shadow: 0 0 0 2.5px #36383a, 0 8px 18px rgba(54, 56, 58, 0.18);
+}
+
+.domino-tile--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Inset rounded center divider */
+.domino-divider {
+  background-color: var(--tile-fg);
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.domino-tile--vertical .domino-divider {
+  width: 74%;
+  height: 2.5px;
+}
+
+.domino-tile--horizontal .domino-divider {
+  width: 2.5px;
+  height: 74%;
+}
+
+/* 3x3 Pip Grid */
+.domino-half {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.domino-tile--sm .domino-half {
+  padding: 5px;
+}
+
+.domino-pip {
+  width: var(--pip-size);
+  height: var(--pip-size);
+  border-radius: 50%;
+  background-color: var(--tile-fg);
+}
+
+/* Face-down opponent tiles */
+.domino-tile--facedown {
+  justify-content: center;
+  cursor: default;
+}
+
+.domino-back-mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--tile-fg);
+  opacity: 0.22;
+}
