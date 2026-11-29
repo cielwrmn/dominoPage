@@ -1,13 +1,37 @@
-import { useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import DominoTile from './DominoTile';
 
 const SHORT = 52;
 const LONG = 104;
 const GAP = 3;
-const ROW_STEP = 134;
-const MAX_HALF_WIDTH = 340;
+const ROW_STEP = 132;
 
-function computeSnakeLayout(board) {
+function useViewportSize() {
+  const [size, setSize] = useState(() => ({
+    width: typeof window !== 'undefined' ? window.innerWidth : 1024,
+    height: typeof window !== 'undefined' ? window.innerHeight : 768,
+  }));
+
+  useEffect(() => {
+    const handleResize = () => {
+      setSize({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    };
+
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('orientationchange', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('orientationchange', handleResize);
+    };
+  }, []);
+
+  return size;
+}
+
+function computeSnakeLayout(board, viewport) {
   if (board.length === 0) {
     return {
       items: [],
@@ -16,6 +40,12 @@ function computeSnakeLayout(board) {
       scale: 1,
     };
   }
+
+  const isMobile = viewport.width < 640;
+  // Wrap earlier on portrait phones so the chain grows vertically at full size
+  const maxHalfWidth = isMobile
+    ? Math.max(125, viewport.width * 0.36)
+    : Math.min(360, viewport.width * 0.34);
 
   const placed = [];
   let x = 0;
@@ -26,10 +56,9 @@ function computeSnakeLayout(board) {
     const tile = board[i];
     const isDouble = tile.left === tile.right;
 
-    // Check if next horizontal step exceeds table width -> make a 90° turn down
     const nextAdvance = isDouble ? SHORT + GAP : LONG + GAP;
-    const wouldOverflowRight = dir === 1 && i > 0 && x + nextAdvance > MAX_HALF_WIDTH;
-    const wouldOverflowLeft = dir === -1 && x - nextAdvance < -MAX_HALF_WIDTH;
+    const wouldOverflowRight = dir === 1 && i > 0 && x + nextAdvance > maxHalfWidth;
+    const wouldOverflowLeft = dir === -1 && x - nextAdvance < -maxHalfWidth;
 
     if (wouldOverflowRight || wouldOverflowLeft) {
       const turnX = dir === 1 ? x - GAP - SHORT / 2 : x + GAP + SHORT / 2;
@@ -41,7 +70,7 @@ function computeSnakeLayout(board) {
         cy: turnY,
         w: SHORT,
         h: LONG,
-        rotation: 0, // Vertical tile: top = tile.left, bottom = tile.right
+        rotation: 0,
       });
 
       y += ROW_STEP;
@@ -63,9 +92,6 @@ function computeSnakeLayout(board) {
       x = i === 0 ? SHORT / 2 + GAP : cx + dir * (SHORT / 2 + GAP);
     } else {
       const cx = i === 0 ? 0 : x + dir * (LONG / 2);
-      // Base DominoTile is vertical (top=left, bottom=right):
-      // -90deg puts left on the left, right on the right (moving right)
-      // +90deg puts left on the right, right on the left (moving left)
       placed.push({
         tile,
         cx,
@@ -78,7 +104,6 @@ function computeSnakeLayout(board) {
     }
   }
 
-  // Drop zone at the right (tail) end of the snake
   const rightDrop = {
     cx: x + dir * (LONG / 2),
     cy: y,
@@ -86,7 +111,6 @@ function computeSnakeLayout(board) {
     h: SHORT,
   };
 
-  // Drop zone at the left (head) end of Row 0
   const first = placed[0];
   const leftEdge = first.cx - first.w / 2 - GAP;
   const leftDrop = {
@@ -96,7 +120,6 @@ function computeSnakeLayout(board) {
     h: SHORT,
   };
 
-  // Compute bounding box to center the snake on the table
   const allBoxes = [...placed, leftDrop, rightDrop];
   let minX = Infinity;
   let maxX = -Infinity;
@@ -112,12 +135,12 @@ function computeSnakeLayout(board) {
 
   const centerX = (minX + maxX) / 2;
   const centerY = (minY + maxY) / 2;
-  const totalW = maxX - minX + 40;
-  const totalH = maxY - minY + 40;
+  const totalW = maxX - minX + 24;
+  const totalH = maxY - minY + 24;
 
-  const availW = typeof window !== 'undefined' ? window.innerWidth - 220 : 900;
-  const availH = typeof window !== 'undefined' ? window.innerHeight - 310 : 420;
-  const scale = Math.min(1, availW / totalW, availH / totalH);
+  const availW = isMobile ? viewport.width - 36 : viewport.width - 220;
+  const availH = isMobile ? viewport.height - 275 : viewport.height - 310;
+  const scale = Math.min(1, Math.max(0.45, Math.min(availW / totalW, availH / totalH)));
 
   return {
     items: placed.map((p) => ({
@@ -148,9 +171,11 @@ export default function GameBoard({
   onDraw,
   onPlaceOnSide,
 }) {
+  const viewport = useViewportSize();
+
   const { items, leftDrop, rightDrop, scale } = useMemo(
-    () => computeSnakeLayout(board),
-    [board]
+    () => computeSnakeLayout(board, viewport),
+    [board, viewport]
   );
 
   const canPlaceLeft = Boolean(selectedTile && playableSides.includes('left'));
@@ -158,10 +183,8 @@ export default function GameBoard({
 
   return (
     <section className="table-felt" aria-label="Domino table">
-      {/* Subtle circular table watermark */}
       <div className="table-ring" />
 
-      {/* Physical Boneyard Stack on the left side of the table */}
       {boneyardCount > 0 && (
         <button
           type="button"
@@ -178,7 +201,6 @@ export default function GameBoard({
         </button>
       )}
 
-      {/* Centered Snaking Domino Chain */}
       <div
         className="snake-stage"
         style={{ transform: `scale(${scale})` }}

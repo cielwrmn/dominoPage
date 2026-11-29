@@ -2,9 +2,9 @@
   --tile-bg: #e4e6e7;
   --tile-fg: #36383a;
   --tile-edge: #b7babe;
-  --tile-w: 68px;
-  --tile-h: 136px;
-  --pip-size: 11px;
+  --tile-w: clamp(42px, 11.6vw, 68px);
+  --tile-h: calc(var(--tile-w) * 2);
+  --pip-size: clamp(7px, 1.9vw, 11px);
 
   position: relative;
   display: inline-flex;
@@ -14,11 +14,14 @@
   width: var(--tile-w);
   height: var(--tile-h);
   background-color: var(--tile-bg);
-  border-radius: 9px;
+  border-radius: clamp(6px, 1.5vw, 9px);
   border: none;
   padding: 0;
   box-sizing: border-box;
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   flex-shrink: 0;
   box-shadow: 0 4px 0 var(--tile-edge), 0 8px 16px rgba(0, 0, 0, 0.35);
   transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
@@ -39,10 +42,9 @@
 
 /* Sizes */
 .domino-tile--lg {
-  --tile-w: 68px;
-  --tile-h: 136px;
-  --pip-size: 11px;
-  border-radius: 9px;
+  --tile-w: clamp(42px, 11.6vw, 68px);
+  --tile-h: calc(var(--tile-w) * 2);
+  --pip-size: clamp(7px, 1.9vw, 11px);
 }
 
 .domino-tile--board {
@@ -54,10 +56,10 @@
 }
 
 .domino-tile--cpu {
-  --tile-w: 44px;
-  --tile-h: 84px;
+  --tile-w: clamp(26px, 6.2vw, 44px);
+  --tile-h: calc(var(--tile-w) * 1.9);
   --pip-size: 7px;
-  border-radius: 7px;
+  border-radius: 6px;
   box-shadow: 0 3px 0 var(--tile-edge), 0 5px 10px rgba(0, 0, 0, 0.32);
 }
 
@@ -66,33 +68,31 @@
   cursor: pointer;
 }
 
-.domino-tile--playable:hover {
-  transform: translateY(-12px);
-  box-shadow: 0 6px 0 var(--tile-edge), 0 16px 24px rgba(0, 0, 0, 0.45);
+@media (hover: hover) {
+  .domino-tile--playable:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 6px 0 var(--tile-edge), 0 16px 24px rgba(0, 0, 0, 0.45);
+  }
 }
 
 .domino-tile--selected {
-  transform: translateY(-18px);
+  transform: translateY(-14px);
   box-shadow: 0 0 0 3px #f6e05e, 0 6px 0 var(--tile-edge),
-    0 18px 28px rgba(0, 0, 0, 0.5);
+    0 16px 24px rgba(0, 0, 0, 0.5);
 }
 
 .domino-tile--disabled {
-  opacity: 0.68;
+  opacity: 0.65;
   cursor: not-allowed;
 }
 
 /* Inset rounded center divider */
 .domino-divider {
   width: 74%;
-  height: 3px;
+  height: 2.5px;
   background-color: var(--tile-fg);
   border-radius: 999px;
   flex-shrink: 0;
-}
-
-.domino-tile--board .domino-divider {
-  height: 2.5px;
 }
 
 /* 3x3 Pip Grid */
@@ -103,7 +103,7 @@
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
   place-items: center;
-  padding: 8px;
+  padding: clamp(5px, 1.3vw, 8px);
   box-sizing: border-box;
 }
 
@@ -125,9 +125,9 @@
 }
 
 .domino-back-mark {
-  width: 10px;
-  height: 10px;
+  width: clamp(6px, 1.5vw, 10px);
+  height: clamp(6px, 1.5vw, 10px);
   border-radius: 50%;
   background-color: var(--tile-fg);
-  opacity: 0.2;
+  opacity: 0.22;
 }
