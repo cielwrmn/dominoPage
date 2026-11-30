@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 export default function GameControls({
   roundResult,
   onNewRound,
@@ -5,15 +7,25 @@ export default function GameControls({
 }) {
   return (
     <>
-      <button
-        type="button"
-        className="corner-reset-btn"
-        onClick={onResetMatch}
-        title="New Match"
-        aria-label="New Match"
-      >
-        ↻
-      </button>
+      <div className="corner-actions">
+        <Link
+          to="/"
+          className="corner-btn"
+          title="Title Page"
+          aria-label="Title Page"
+        >
+          ⌂
+        </Link>
+        <button
+          type="button"
+          className="corner-btn corner-btn--reset"
+          onClick={onResetMatch}
+          title="New Match"
+          aria-label="New Match"
+        >
+          ↻
+        </button>
+      </div>
 
       {roundResult && (
         <div className="modal-backdrop" role="dialog" aria-modal="true">
