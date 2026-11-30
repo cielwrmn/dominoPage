@@ -142,6 +142,7 @@ export default function GamePage() {
 
       if (gameState.boneyard.length > 0) {
         setGameState((prev) => {
+          if (prev.boneyard.length === 0) return prev;
           const [drawn, ...restBoneyard] = prev.boneyard;
           return {
             ...prev,
@@ -201,6 +202,7 @@ export default function GamePage() {
     if (gameState.turn !== 'user' || gameState.boneyard.length === 0) return;
 
     setGameState((prev) => {
+      if (prev.boneyard.length === 0) return prev;
       const [drawn, ...restBoneyard] = prev.boneyard;
       return {
         ...prev,
