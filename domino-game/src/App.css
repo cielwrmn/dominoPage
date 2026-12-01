@@ -2,16 +2,18 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body,
 #root {
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   padding: 0;
-  overflow: hidden;
-  overscroll-behavior: none;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     sans-serif;
 }
@@ -22,6 +24,8 @@ body,
   width: 100vw;
   height: 100vh;
   height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -36,12 +40,17 @@ body,
   box-shadow: inset 0 0 48px rgba(0, 0, 0, 0.55);
 }
 
-/* Minimal Corner Reset Icon */
-.corner-reset-btn {
+/* Top-left Corner Navigation & Reset Buttons */
+.corner-actions {
   position: absolute;
   top: 14px;
   left: 16px;
   z-index: 30;
+  display: flex;
+  gap: 8px;
+}
+
+.corner-btn {
   width: 38px;
   height: 38px;
   border-radius: 10px;
@@ -50,6 +59,7 @@ body,
   color: #e4e6e7;
   font-size: 1.25rem;
   font-weight: 700;
+  text-decoration: none;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -58,15 +68,18 @@ body,
   transition: background 0.15s ease, transform 0.15s ease;
 }
 
-.corner-reset-btn:hover {
+.corner-btn:hover {
   background: rgba(54, 56, 58, 0.9);
+}
+
+.corner-btn--reset:hover {
   transform: rotate(-30deg);
 }
 
 /* Top & Bottom Wooden Racks */
 .wooden-dock {
   position: relative;
-  z-index: 20;
+  z-index: 25;
   display: flex;
   align-items: center;
   gap: 16px;
@@ -95,16 +108,47 @@ body,
   box-shadow: 0 0 22px rgba(246, 224, 94, 0.38), 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
-/* Tightly stacked tiles inside the rack */
+/* CPU tiles row */
 .dock-tiles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+/* Overlap CPU tiles slightly if CPU draws > 7 tiles */
+.dock-tiles--crowded .domino-tile + .domino-tile {
+  margin-left: -12px;
+}
+
+/* Multi-row stacked container for User hand */
+.dock-rows {
+  --row-tile-w: clamp(42px, 7.6vw, 68px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dock-row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
 }
 
-.wooden-dock--cpu .dock-tiles {
-  gap: 3px;
+/* Newer rows overlap the bottom half of older rows behind them */
+.dock-row + .dock-row {
+  margin-top: calc(var(--row-tile-w) * -1.08);
+}
+
+.dock-row--back .domino-tile {
+  filter: brightness(0.92);
+}
+
+.dock-row--back .tile-slot:hover .domino-tile,
+.dock-row--back .tile-slot--peeked .domino-tile {
+  filter: brightness(1);
 }
 
 /* Compact Score Pill inside each rack */
@@ -358,15 +402,17 @@ body,
     border-width: 6px;
   }
 
-  .corner-reset-btn {
+  .corner-actions {
     top: 8px;
     left: 8px;
+  }
+
+  .corner-btn {
     width: 34px;
     height: 34px;
     font-size: 1.1rem;
   }
 
-  /* Stack score badge above the tiles so tiles get full screen width */
   .wooden-dock {
     width: calc(100% - 12px);
     max-width: 100%;
@@ -397,19 +443,12 @@ body,
     font-size: 0.88rem;
   }
 
-  /* Allow horizontal scroll only if hand grows past 8+ drawn tiles */
-  .wooden-dock--user .dock-tiles {
-    width: 100%;
-    justify-content: safe center;
-    overflow-x: auto;
-    padding: 16px 4px 4px;
-    margin-top: -12px;
-    gap: 3px;
-    scrollbar-width: none;
+  .dock-rows {
+    --row-tile-w: clamp(40px, 11.4vw, 54px);
   }
 
-  .wooden-dock--user .dock-tiles::-webkit-scrollbar {
-    display: none;
+  .dock-row {
+    gap: 3px;
   }
 
   .pass-pill {
@@ -420,7 +459,6 @@ body,
     font-size: 0.75rem;
   }
 
-  /* Move boneyard to top-right of felt so center width stays clear */
   .boneyard-stack {
     left: auto;
     right: 10px;

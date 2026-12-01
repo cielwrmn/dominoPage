@@ -2,9 +2,9 @@
   --tile-bg: #e4e6e7;
   --tile-fg: #36383a;
   --tile-edge: #b7babe;
-  --tile-w: clamp(42px, 11.6vw, 68px);
+  --tile-w: clamp(42px, 7.6vw, 68px);
   --tile-h: calc(var(--tile-w) * 2);
-  --pip-size: clamp(7px, 1.9vw, 11px);
+  --pip-size: clamp(7px, 1.25vw, 11px);
 
   position: relative;
   display: inline-flex;
@@ -14,7 +14,7 @@
   width: var(--tile-w);
   height: var(--tile-h);
   background-color: var(--tile-bg);
-  border-radius: clamp(6px, 1.5vw, 9px);
+  border-radius: clamp(6px, 1vw, 9px);
   border: none;
   padding: 0;
   box-sizing: border-box;
@@ -24,7 +24,8 @@
   touch-action: manipulation;
   flex-shrink: 0;
   box-shadow: 0 4px 0 var(--tile-edge), 0 8px 16px rgba(0, 0, 0, 0.35);
-  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease,
+    filter 0.18s ease;
 }
 
 /* Themes matching your black/white reference tiles */
@@ -42,9 +43,9 @@
 
 /* Sizes */
 .domino-tile--lg {
-  --tile-w: clamp(42px, 11.6vw, 68px);
+  --tile-w: clamp(42px, 7.6vw, 68px);
   --tile-h: calc(var(--tile-w) * 2);
-  --pip-size: clamp(7px, 1.9vw, 11px);
+  --pip-size: clamp(7px, 1.25vw, 11px);
 }
 
 .domino-tile--board {
@@ -56,34 +57,71 @@
 }
 
 .domino-tile--cpu {
-  --tile-w: clamp(26px, 6.2vw, 44px);
+  --tile-w: clamp(28px, 4.8vw, 44px);
   --tile-h: calc(var(--tile-w) * 1.9);
   --pip-size: 7px;
   border-radius: 6px;
   box-shadow: 0 3px 0 var(--tile-edge), 0 5px 10px rgba(0, 0, 0, 0.32);
 }
 
-/* Interactive states for user rack */
+/* Stationary slot wrapper so hovering back-row tiles never flickers */
+.tile-slot {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .tile-slot:hover {
+    z-index: 40;
+  }
+
+  .tile-slot:hover .domino-tile--playable {
+    transform: translateY(-14px);
+    box-shadow: 0 6px 0 var(--tile-edge), 0 16px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Lift back-row tiles high enough to reveal both halves above the front row */
+  .tile-slot--back:hover .domino-tile {
+    transform: translateY(calc(var(--tile-w) * -1.05));
+    opacity: 1;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75), 0 6px 0 var(--tile-edge),
+      0 20px 30px rgba(0, 0, 0, 0.55);
+  }
+}
+
+.tile-slot--peeked {
+  z-index: 40;
+}
+
+.tile-slot--peeked .domino-tile {
+  transform: translateY(calc(var(--tile-w) * -1.05));
+  opacity: 1;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75), 0 6px 0 var(--tile-edge),
+    0 20px 30px rgba(0, 0, 0, 0.55);
+}
+
 .domino-tile--playable {
   cursor: pointer;
 }
 
-@media (hover: hover) {
-  .domino-tile--playable:hover {
-    transform: translateY(-12px);
-    box-shadow: 0 6px 0 var(--tile-edge), 0 16px 24px rgba(0, 0, 0, 0.45);
-  }
-}
-
 .domino-tile--selected {
-  transform: translateY(-14px);
+  transform: translateY(-16px);
   box-shadow: 0 0 0 3px #f6e05e, 0 6px 0 var(--tile-edge),
     0 16px 24px rgba(0, 0, 0, 0.5);
 }
 
+.tile-slot--back .domino-tile--selected {
+  transform: translateY(calc(var(--tile-w) * -1.05));
+}
+
 .domino-tile--disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
+  opacity: 0.72;
+  cursor: default;
+}
+
+.tile-slot--back .domino-tile--disabled {
+  cursor: pointer;
 }
 
 /* Inset rounded center divider */
@@ -103,7 +141,7 @@
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
   place-items: center;
-  padding: clamp(5px, 1.3vw, 8px);
+  padding: clamp(5px, 0.9vw, 8px);
   box-sizing: border-box;
 }
 
@@ -125,9 +163,17 @@
 }
 
 .domino-back-mark {
-  width: clamp(6px, 1.5vw, 10px);
-  height: clamp(6px, 1.5vw, 10px);
+  width: clamp(6px, 1vw, 10px);
+  height: clamp(6px, 1vw, 10px);
   border-radius: 50%;
   background-color: var(--tile-fg);
   opacity: 0.22;
+}
+
+@media (max-width: 640px) {
+  .domino-tile--lg {
+    --tile-w: clamp(40px, 11.4vw, 54px);
+    --tile-h: calc(var(--tile-w) * 2);
+    --pip-size: clamp(6.5px, 1.8vw, 9px);
+  }
 }
