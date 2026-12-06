@@ -1,7 +1,7 @@
 # MAIN DOMINO YUK!
 *Domino Website for my favorite's sempro*
 Made with React
----
+
 
 ## Current Features
 1. Home Page
