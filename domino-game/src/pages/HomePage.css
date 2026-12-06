@@ -122,72 +122,172 @@
   background: rgba(10, 34, 21, 0.55);
   border-top: 2px solid rgba(255, 255, 255, 0.08);
 }
-
-.intro-container {
-  max-width: 920px;
-  margin: 0 auto;
-  text-align: center;
+.pov-tutorial-section {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(10, 34, 21, 0.55);
+  color: #36383a;
+  border-top: 8px solid #5c3419;
+  overflow: hidden;
 }
 
-.intro-container h2 {
-  margin: 0 0 10px;
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
-  font-weight: 800;
-  color: #e4e6e7;
+.tutorial-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px 64px;
 }
 
-.intro-lead {
-  margin: 0 auto 40px;
-  max-width: 520px;
-  font-size: 1rem;
-  color: rgba(228, 230, 231, 0.8);
-  line-height: 1.6;
+.tutorial-carousel {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vw, 40px);
 }
 
-.rules-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-  text-align: left;
-  margin-bottom: 44px;
+/* Brown Triangular Previous & Next Buttons */
+.triangle-btn {
+  width: 46px;
+  height: 54px;
+  border: none;
+  padding: 0;
+  background-color: #9c6644;
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.16s ease, background-color 0.16s ease;
 }
 
-.rule-card {
-  background: linear-gradient(180deg, #744220 0%, #522d14 100%);
-  border: 2px solid #8c532b;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+.triangle-btn--prev {
+  clip-path: polygon(100% 0%, 0% 50%, 100% 100%);
 }
 
-.rule-badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 8px;
-  background: #36383a;
-  color: #f6e05e;
+.triangle-btn--next {
+  clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+}
+
+.triangle-btn:hover {
+  background-color: #7f4f30;
+  transform: scale(1.1);
+}
+
+.triangle-btn:active {
+  transform: scale(0.95);
+}
+
+/* Wood-Framed Tutorial Card Box */
+.tutorial-box {
+  flex: 1;
+  min-height: 230px;
+  background-color: #ffffff;
+  border: 4px solid #9c6644;
+  border-radius: 10px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 12px 28px rgba(54, 56, 58, 0.1);
+}
+
+.tutorial-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tutorial-step {
   font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  margin-bottom: 14px;
+  letter-spacing: 0.1em;
+  color: #9c6644;
 }
 
-.rule-card h3 {
-  margin: 0 0 8px;
-  font-size: 1.12rem;
-  color: #ffffff;
+.tutorial-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.rule-card p {
+.tutorial-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background-color: #d6ccc2;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.tutorial-dot--active {
+  background-color: #9c6644;
+  transform: scale(1.2);
+}
+
+.tutorial-box h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  font-weight: 800;
+  color: #36383a;
+}
+
+.tutorial-box p {
   margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: rgba(243, 244, 246, 0.86);
+  font-size: clamp(0.94rem, 2vw, 1.05rem);
+  line-height: 1.6;
+  color: #52565a;
 }
 
-.intro-cta {
+.tutorial-box-footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tutorial-start-link {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #145232;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background-color: #e4e6e7;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.tutorial-start-link:hover {
+  background-color: #f6e05e;
+  color: #232526;
+  transform: translateX(2px);
+}
+
+/* Green Felt Board Strip at the Bottom */
+.pov-board-strip {
+  position: relative;
+  width: 100%;
+  height: clamp(110px, 18vh, 150px);
+  background: linear-gradient(180deg, #1e6e44 0%, #145232 100%);
+  box-shadow: inset 0 8px 18px rgba(0, 0, 0, 0.24);
   display: flex;
   justify-content: center;
+}
+
+/* White Dominoes Straddling the Edge of the Green Table */
+.pov-player-hand {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 16px);
+  margin-top: clamp(-52px, -7vw, -36px);
+  z-index: 5;
 }
 
 @media (max-width: 640px) {
@@ -200,7 +300,22 @@
     margin-bottom: 20px;
   }
 
-  .intro-section {
-    padding: 48px 16px 64px;
+  .tutorial-stage {
+    padding: 32px 12px 54px;
+  }
+
+  .tutorial-carousel {
+    gap: 12px;
+  }
+
+  .triangle-btn {
+    width: 32px;
+    height: 40px;
+  }
+
+  .tutorial-box {
+    min-height: 220px;
+    padding: 18px 18px;
+    border-width: 3px;
   }
 }
